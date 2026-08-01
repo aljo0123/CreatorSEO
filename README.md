@@ -80,7 +80,22 @@ Open:
 ```
 http://127.0.0.1:5000
 ```
+## 📸 Screenshots
 
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Caption Generator
+![Caption](screenshots/caption.png)
+
+### Hook Generator
+![Hook](screenshots/hook.png)
+
+### Script Generator
+![Script](screenshots/script.png)
+
+### AI Chat
+![Chat](screenshots/chat.png)
 ---
 
 ## 👨‍💻 Author
