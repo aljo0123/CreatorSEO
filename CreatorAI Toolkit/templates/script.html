@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}
+Script Generator
+{% endblock %}
+
+{% block content %}
+
+<h1>🎬 AI Script Generator</h1>
+
+<p class="subtitle">Create complete AI-powered video scripts</p>
+
+<div class="card">
+
+<form method="POST">
+
+    <input
+        name="topic"
+        placeholder="Enter topic"
+        required
+    >
+
+    <button type="submit">
+        Generate Script
+    </button>
+
+</form>
+
+</div>
+
+{% if script %}
+
+<div class="card">
+
+    <h2>✨ Generated Script</h2>
+
+    <pre id="fullscript" style="white-space:pre-wrap;font-size:16px;line-height:1.7;">
+{{ script }}
+    </pre>
+
+    <button onclick="copyText(document.getElementById('fullscript').innerText)">
+        📋 Copy Full Script
+    </button>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

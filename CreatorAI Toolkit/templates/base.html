@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CreatorAI Toolkit{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="CreatorAI Logo">
+
+        <h2>CreatorAI</h2>
+
+        <p>Toolkit</p>
+
+    </div>
+
+    <a href="/dashboard">🏠 Dashboard</a>
+
+    <a href="/caption">📝 Caption AI</a>
+
+    <a href="/hook">🎯 Hook AI</a>
+
+    <a href="/title">🔥 Title AI</a>
+
+    <a href="/hashtag">#️⃣ Hashtag AI</a>
+
+    <a href="/script">🎬 Script AI</a>
+    <a href="/chat">🤖 CreatorAI Assistant</a>
+<a href="/profile" style="background:red;color:white;">👤 PROFILE TEST</a>
+<a href="/favorites">⭐ Favorites</a>
+<a href="/history">💾 History</a>
+
+<a href="/logout">🚪 Logout</a>
+</div>
+
+
+
+<div class="main">
+
+<div class="topbar">
+
+    <div></div>
+
+    <div class="profile-menu">
+
+        <a href="/profile" class="profile-btn">
+            👤 {{ session.get("user","Profile") }}
+        </a>
+
+    </div>
+
+</div>
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}
+CreatorAI Chat
+{% endblock %}
+
+{% block content %}
+
+<div class="chat-page">
+
+    <div class="chat-header">
+        <h1>🤖 CreatorAI Assistant</h1>
+        <p>
+            Ask anything about content creation, YouTube, Instagram, TikTok, SEO and marketing.
+        </p>
+    </div>
+
+
+    <div class="chat-box">
+
+        <form method="POST" class="chat-form">
+
+            <textarea
+                name="message"
+                class="chat-input"
+                placeholder="💬 Ask CreatorAI anything..."
+                rows="4"
+                required
+            ></textarea>
+
+            <button type="submit" class="send-btn">
+                ➤ Send
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% if reply %}
+
+    <div class="chat-response">
+
+        <div class="ai-header">
+            🤖 CreatorAI
+        </div>
+
+        <div id="reply" class="ai-message">
+            {{ reply }}
+        </div>
+
+
+        <button
+            class="copy-btn"
+            onclick="copyText(document.getElementById('reply').innerText)">
+            📋 Copy Response
+        </button>
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+
+<script>
+
+function copyText(text) {
+
+    navigator.clipboard.writeText(text);
+
+    alert("Copied to clipboard!");
+
+}
+
+</script>
+
+
+{% endblock %}

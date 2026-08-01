@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Profile
+{% endblock %}
+
+{% block content %}
+
+<h1>👤 My Profile</h1>
+
+<p class="subtitle">
+Manage your CreatorAI Toolkit account.
+</p>
+
+<div class="dashboard-grid">
+
+    <div class="card">
+
+        <h2>👤 Account</h2>
+
+        <hr>
+
+        <p><strong>Username</strong></p>
+        <h3>{{ user[0] }}</h3>
+
+        <br>
+
+        <p><strong>Email</strong></p>
+        <h3>{{ user[1] }}</h3>
+
+    </div>
+
+    <div class="card">
+
+        <h2>📊 AI Generations</h2>
+
+        <h1>{{ total_history }}</h1>
+
+        <p>Total content created</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>⭐ Favorites</h2>
+
+        <h1>{{ total_favorites }}</h1>
+
+        <p>Saved AI outputs</p>
+
+    </div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>⚡ Quick Actions</h2>
+
+    <br>
+
+    <a href="/dashboard">
+        <button>🏠 Dashboard</button>
+    </a>
+
+    <a href="/history">
+        <button>💾 History</button>
+    </a>
+
+    <a href="/favorites">
+        <button>⭐ Favorites</button>
+    </a>
+
+    <a href="/logout">
+        <button style="background:#dc2626;">
+            🚪 Logout
+        </button>
+    </a>
+
+</div>
+
+{% endblock %}
