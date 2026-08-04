@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}
+History
+{% endblock %}
+
+{% block content %}
+
+<h1>💾 History</h1>
+
+<p class="subtitle">
+View everything you've generated.
+</p>
+
+{% if history %}
+
+    {% for item in history %}
+
+    <div class="card">
+
+        <h2>{{ item[1] }}</h2>
+
+        <hr>
+
+        <p id="history{{ item[0] }}" style="white-space:pre-wrap;">
+            {{ item[2] }}
+        </p>
+
+        <br>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+
+            <button
+                type="button"
+                onclick="copyText(document.getElementById('history{{ item[0] }}').innerText)">
+                📋 Copy
+            </button>
+
+            <a href="/delete_history/{{ item[0] }}">
+                <button
+                    type="button"
+                    style="background:#dc2626;">
+                    🗑 Delete
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    {% endfor %}
+
+{% else %}
+
+<div class="card history-card">
+
+    <h2>No History Yet 📂</h2>
+
+    <p>
+        Generate captions, hooks, titles, hashtags or scripts and they will appear here.
+    </p>
+
+</div>
+
+{% endif %}
+
+<script>
+
+function copyText(text){
+
+    navigator.clipboard.writeText(text);
+
+    alert("Copied!");
+
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}
+Hashtag Generator
+{% endblock %}
+
+{% block content %}
+
+<h1>#️⃣ AI Hashtag Generator</h1>
+
+<p class="subtitle">Generate hashtags instantly</p>
+
+
+<div class="card">
+
+<form method="POST">
+
+<input name="topic" placeholder="Enter topic" required>
+
+<button type="submit">
+Generate Hashtags
+</button>
+
+</form>
+
+</div>
+
+
+{% if hashtags %}
+
+<div class="card">
+
+<h2>✨ Generated Hashtags</h2>
+
+<p id="hashtags">
+
+{% for hashtag in hashtags %}
+{{ hashtag }}
+{% endfor %}
+
+</p>
+
+
+<button onclick="copyText(document.getElementById('hashtags').innerText)">
+📋 Copy
+</button>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

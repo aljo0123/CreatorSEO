@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}
+Title Generator
+{% endblock %}
+
+{% block content %}
+
+<h1>🔥 AI Title Generator</h1>
+
+<p class="subtitle">Create clickable titles</p>
+
+
+<div class="card">
+
+<form method="POST">
+
+<input name="topic" placeholder="Enter topic" required>
+
+<button type="submit">
+Generate Titles
+</button>
+
+</form>
+
+</div>
+
+
+{% if titles %}
+
+<h2>✨ Generated Titles</h2>
+
+{% for title in titles %}
+
+<div class="card">
+
+<p id="title{{loop.index}}">
+{{ title }}
+</p>
+
+<button onclick="copyText(document.getElementById('title{{loop.index}}').innerText)">
+📋 Copy
+</button>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endblock %}

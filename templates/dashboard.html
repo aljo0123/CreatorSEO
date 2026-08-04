@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+
+    <div>
+
+        <h1>🏠 Dashboard</h1>
+
+        <p class="subtitle">
+            Welcome back, <strong>{{ username }}</strong>!
+            Choose an AI tool below.
+        </p>
+
+    </div>
+
+    <div>
+
+        <a href="/profile">
+            <button type="button">
+                👤 My Profile
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="card">
+        <h2>📝 Caption AI</h2>
+        <p>Create engaging captions for social media.</p>
+        <a href="/caption"><button>Open</button></a>
+    </div>
+
+    <div class="card">
+        <h2>🎯 Hook AI</h2>
+        <p>Create scroll-stopping hooks.</p>
+        <a href="/hook"><button>Open</button></a>
+    </div>
+
+    <div class="card">
+    <h2>🤖 CreatorAI Assistant</h2>
+    <p>Ask AI anything about YouTube, Instagram, SEO, branding and content creation.</p>
+    <a href="/chat">
+        <button>Open</button>
+    </a>
+</div>
+
+    <div class="card">
+        <h2>🔥 Title AI</h2>
+        <p>Generate clickable titles.</p>
+        <a href="/title"><button>Open</button></a>
+    </div>
+
+    <div class="card">
+        <h2>#️⃣ Hashtag AI</h2>
+        <p>Generate trending hashtags.</p>
+        <a href="/hashtag"><button>Open</button></a>
+    </div>
+
+    <div class="card">
+        <h2>🎬 Script AI</h2>
+        <p>Create complete video scripts.</p>
+        <a href="/script"><button>Open</button></a>
+    </div>
+
+    <div class="card">
+        <h2>💾 History</h2>
+        <p>View all your previous generations.</p>
+        <a href="/history"><button>Open</button></a>
+    </div>
+
+    <div class="card">
+        <h2>⭐ Favorites</h2>
+        <p>View your saved AI content.</p>
+        <a href="/favorites"><button>Open</button></a>
+    </div>
+
+    <div class="card">
+        <h2>👤 Profile</h2>
+        <p>Manage your account and view statistics.</p>
+        <a href="/profile"><button>Open</button></a>
+    </div>
+
+</div>
+
+{% endblock %}
