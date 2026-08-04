@@ -228,7 +228,7 @@ def save_favorite(tool, content):
 
 @app.route("/")
 def home():
-    return "TEST 123"
+    return redirect(url_for("login"))
 
 
 
