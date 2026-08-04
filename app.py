@@ -1,5 +1,5 @@
 from ai import ask_ai
-from flask import Flask, render_template, request, redirect, session
+from flask import Flask, render_template, request, redirect, session, url_for
 from database import connect
 
 import os
@@ -229,7 +229,7 @@ def save_favorite(tool, content):
 @app.route("/")
 def home():
 
-    return render_template("index.html")
+    return redirect(url_for("login"))
 
 
 
