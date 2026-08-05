@@ -12,7 +12,7 @@
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 
-    #<!-- Google tag (gtag.js) -->
+    <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NF3R54DFMJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -50,7 +50,7 @@
 
     <a href="/script">🎬 Script AI</a>
     <a href="/chat">🤖 CreatorAI Assistant</a>
-<a href="/profile" style="background:red;color:white;">👤 PROFILE TEST</a>
+<a href="/profile" style="background:red;color:white;">👤 PROFILE </a>
 <a href="/favorites">⭐ Favorites</a>
 <a href="/history">💾 History</a>
 
@@ -61,21 +61,30 @@
 
 <div class="main">
 
-<div class="topbar">
+    <div class="topbar">
 
-    <div></div>
+        <div></div>
 
-    <div class="profile-menu">
+        <div class="profile-menu">
+            <a href="/profile" class="profile-btn">
+                👤 {{ session.get("user","Profile") }}
+            </a>
+        </div>
 
-        <a href="/profile" class="profile-btn">
-            👤 {{ session.get("user","Profile") }}
-        </a>
+    </div>
 
-  <div id="loading-overlay">
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay">
     <div class="loader-box">
 
         <img src="{{ url_for('static', filename='logo.png') }}"
-             class="loader-logo">
+             class="loader-logo"
+             alt="CreatorAI Logo">
 
         <h2>CreatorAI Toolkit</h2>
 
@@ -86,15 +95,5 @@
     </div>
 </div>
 
-</div>
-
-{% block content %}
-
-{% endblock %}
-
-</div>
-
-
 </body>
-
 </html>
