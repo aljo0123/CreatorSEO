@@ -1,63 +1,82 @@
-# 🤖 CreatorAI Toolkit
+# CreatorAI Toolkit
 
-An AI powered content creation toolkit built with **Flask** and **OpenRouter AI**.
+CreatorAI Toolkit is a content creation toolkit built with Flask and the OpenRouter API. It helps creators generate captions, titles, hooks, scripts, hashtags, and interact with an AI assistant through a simple web interface.
 
-CreatorAI Toolkit helps creators generate engaging captions, titles, hooks, hashtags, scripts, and chat with an AI assistant—all in one place.
+## Live Demo
 
----
+https://creatorai-toolkit.onrender.com
 
-## ✨ Features
+## Features
 
-- 📝 AI Caption Generator
-- 🎯 AI Hook Generator
-- 🎬 AI Script Generator
-- 📰 AI Title Generator
-- #️⃣ AI Hashtag Generator
-- 💬 AI Chat Assistant
-- ❤️ Save Favorites
-- 📜 History Tracking
-- 👤 User Authentication
-- 🎨 Modern Responsive UI
+* Caption Generator
+* Hook Generator
+* Script Generator
+* Title Generator
+* Hashtag Generator
+* Chat Assistant
+* User Authentication
+* Save Favorites
+* History Tracking
+* Responsive User Interface
 
----
+## Tech Stack
 
-## 🛠️ Built With
+### Backend
 
-- Python
-- Flask
-- HTML5
-- CSS3
-- JavaScript
-- SQLite
-- OpenRouter API
+* Python
+* Flask
+* SQLite
 
----
+### Frontend
 
-## 📂 Project Structure
+* HTML
+* CSS
+* JavaScript
 
-```
-CreatorAI Toolkit/
+### APIs
+
+* OpenRouter API
+
+### Deployment
+
+* Render
+
+### Version Control
+
+* Git
+* GitHub
+
+## Project Structure
+
+```text
+CreatorAI-Toolkit/
 │
 ├── app.py
 ├── ai.py
 ├── database.py
 ├── requirements.txt
+├── Procfile
 ├── static/
 ├── templates/
+├── screenshots/
 └── README.md
 ```
 
----
-
-## 🚀 Installation
+## Installation
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/CreatorAI-Toolkit.git
+git clone https://github.com/aljo0123/CreatorAI-Toolkit.git
 ```
 
-Install dependencies:
+Go to the project folder:
+
+```bash
+cd CreatorAI-Toolkit
+```
+
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
@@ -65,7 +84,7 @@ pip install -r requirements.txt
 
 Create a `.env` file:
 
-```
+```env
 OPENROUTER_API_KEY=your_api_key_here
 ```
 
@@ -75,37 +94,57 @@ Run the application:
 python app.py
 ```
 
-Open:
+Open your browser and visit:
 
-```
+```text
 http://127.0.0.1:5000
 ```
-## 📸 Screenshots
+
+## Screenshots
 
 ### Dashboard
+
 ![Dashboard](screenshots/dashboard.png)
 
 ### Caption Generator
-![Caption](screenshots/caption.png)
+
+![Caption Generator](screenshots/caption.png)
 
 ### Hook Generator
-![Hook](screenshots/hook.png)
 
-### Script Generator
-![Script](screenshots/script.png)
+![Hook Generator](screenshots/hook.png)
 
-### AI Chat
-![Chat](screenshots/chat.png)
----
+### Chat Assistant
 
-## 👨‍💻 Author
+![Chat Assistant](screenshots/chat.png)
 
-**Joyson Dsouza**
+## Future Improvements
 
-CreatorAI Toolkit was developed as a portfolio project showcasing AI integration, full-stack web development, and content creation tools.
+* Image Generation
+* Content Calendar
+* Analytics Dashboard
+* Export to PDF
+* Multi-language Support
+* Password Reset
+* Email Verification
+* Dark and Light Theme
+* Social Media Scheduler
 
----
+## Author
 
-## 📄 License
+Joyson Dsouza
 
-This project is provided for portfolio and educational purposes.
+CreatorAI Toolkit was developed as a portfolio and hackathon project demonstrating:
+
+* Flask web development
+* API integration
+* User authentication
+* Database management
+* Responsive web design
+* Cloud deployment
+
+## License
+
+This project is available for educational and portfolio purposes.
+
+If you found this project useful, consider giving it a star on GitHub.
