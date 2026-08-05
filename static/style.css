@@ -275,3 +275,73 @@ hr{
 .copy-btn:hover{
     background:#0099ff;
 }
+
+/* ================= LOADING SCREEN ================= */
+
+#loading-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.75);
+    backdrop-filter:blur(12px);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+}
+
+.loader-box{
+    background:white;
+    width:360px;
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+
+.loader-logo{
+    width:80px;
+    margin-bottom:20px;
+    animation:pulse 2s infinite;
+}
+
+.loader-box h2{
+    margin-bottom:25px;
+}
+
+.loader-ring{
+    width:70px;
+    height:70px;
+    border:6px solid #e5e7eb;
+    border-top:6px solid #2563eb;
+    border-radius:50%;
+    margin:auto;
+    animation:spin .9s linear infinite;
+}
+
+.loader-box p{
+    margin-top:25px;
+    color:#666;
+    font-size:15px;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}

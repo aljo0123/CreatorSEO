@@ -71,7 +71,20 @@
             👤 {{ session.get("user","Profile") }}
         </a>
 
+  <div id="loading-overlay">
+    <div class="loader-box">
+
+        <img src="{{ url_for('static', filename='logo.png') }}"
+             class="loader-logo">
+
+        <h2>CreatorAI Toolkit</h2>
+
+        <div class="loader-ring"></div>
+
+        <p id="loading-text">Generating AI content...</p>
+
     </div>
+</div>
 
 </div>
 
