@@ -1,7 +1,6 @@
 from ai import ask_ai
 from flask import Flask, render_template, request, redirect, session, url_for
 from database import connect
-
 import os
 
 print("=" * 60)
@@ -11,15 +10,15 @@ print("TEMPLATES:", os.path.abspath("templates"))
 print("=" * 60)
 
 app = Flask(__name__)
+app.secret_key = "creatorai123"
+
 print("USING NEW APP.PY")
 print("CHAT ROUTE LOADED")
-app.secret_key = "creatorai123"
 
 
 # ================= AI FUNCTIONS =================
 
 def generate_captions(topic, platform, tone):
-
     prompt = f"""
 You are an expert social media copywriter.
 
@@ -40,19 +39,16 @@ Requirements:
     print("===== CALLING AI =====")
 
     response = ask_ai(prompt)
-
     print(response)
 
-    captions = [
+    return [
         line.strip()
         for line in response.split("\n")
         if line.strip()
     ]
 
-    return captions
 
 def generate_hooks(topic):
-
     prompt = f"""
 You are a professional viral content strategist.
 
@@ -68,17 +64,14 @@ Rules:
 
     response = ask_ai(prompt)
 
-    hooks = [
+    return [
         line.strip()
         for line in response.split("\n")
         if line.strip()
     ]
 
-    return hooks
-
 
 def generate_titles(topic):
-
     prompt = f"""
 You are an expert YouTube SEO strategist.
 
@@ -96,17 +89,14 @@ Rules:
 
     response = ask_ai(prompt)
 
-    titles = [
+    return [
         line.strip()
         for line in response.split("\n")
         if line.strip()
     ]
 
-    return titles
-
 
 def generate_hashtags(topic):
-
     prompt = f"""
 You are a social media growth expert.
 
@@ -124,17 +114,14 @@ Rules:
 
     response = ask_ai(prompt)
 
-    hashtags = [
+    return [
         line.strip()
         for line in response.split("\n")
         if line.strip()
     ]
 
-    return hashtags
-
 
 def generate_scripts(topic):
-
     prompt = f"""
 You are a professional YouTube and Instagram script writer.
 
@@ -155,18 +142,16 @@ Requirements:
 - Provide useful and engaging main content.
 - End with a strong call to action.
 """
-    
-#Chatbot
-    response = ask_ai(prompt)
 
-    return response
+    return ask_ai(prompt)
+
 
 def chat_with_ai(message):
-
     prompt = f"""
 You are CreatorAI Assistant.
 
 Help content creators with:
+
 - YouTube
 - Instagram
 - TikTok
@@ -183,46 +168,47 @@ User:
     return ask_ai(prompt)
 
 
-
-# ================= HISTORY SAVE =================
+# ================= HISTORY =================
 
 def save_history(tool, content):
+    if "user" not in session:
+        return
 
-    if "user" in session:
+    conn = connect()
 
-        conn = connect()
-
-        conn.execute(
-            "INSERT INTO history(username,tool,content) VALUES(?,?,?)",
-            (
-                session["user"],
-                tool,
-                str(content)
-            )
+    conn.execute(
+        "INSERT INTO history(username, tool, content) VALUES (?, ?, ?)",
+        (
+            session["user"],
+            tool,
+            str(content)
         )
+    )
 
-        conn.commit()
-        conn.close()
+    conn.commit()
+    conn.close()
 
-# ================= FAVORITES SAVE =================
+
+# ================= FAVORITES =================
 
 def save_favorite(tool, content):
+    if "user" not in session:
+        return
 
-    if "user" in session:
+    conn = connect()
 
-        conn = connect()
-
-        conn.execute(
-            "INSERT INTO favorites(username,tool,content) VALUES(?,?,?)",
-            (
-                session["user"],
-                tool,
-                str(content)
-            )
+    conn.execute(
+        "INSERT INTO favorites(username, tool, content) VALUES (?, ?, ?)",
+        (
+            session["user"],
+            tool,
+            str(content)
         )
+    )
 
-        conn.commit()
-        conn.close()
+    conn.commit()
+    conn.close()
+
 
 # ================= HOME =================
 
@@ -231,26 +217,23 @@ def home():
     return redirect(url_for("login"))
 
 
-
 # ================= REGISTER =================
 
-@app.route("/register", methods=["GET","POST"])
+@app.route("/register", methods=["GET", "POST"])
 def register():
 
-    if request.method=="POST":
+    if request.method == "POST":
 
-        username=request.form["username"]
-        email=request.form["email"]
-        password=request.form["password"]
+        username = request.form["username"]
+        email = request.form["email"]
+        password = request.form["password"]
 
-
-        conn=connect()
+        conn = connect()
 
         try:
-
             conn.execute(
-                "INSERT INTO users(username,email,password) VALUES(?,?,?)",
-                (username,email,password)
+                "INSERT INTO users(username, email, password) VALUES (?, ?, ?)",
+                (username, email, password)
             )
 
             conn.commit()
@@ -258,52 +241,39 @@ def register():
 
             return redirect("/login")
 
-
-        except:
-
+        except Exception:
             conn.close()
-
             return "User already exists"
-
 
     return render_template("register.html")
 
 
-
 # ================= LOGIN =================
 
-@app.route("/login", methods=["GET","POST"])
+@app.route("/login", methods=["GET", "POST"])
 def login():
 
-    if request.method=="POST":
+    if request.method == "POST":
 
-        email=request.form["email"]
-        password=request.form["password"]
+        email = request.form["email"]
+        password = request.form["password"]
 
+        conn = connect()
 
-        conn=connect()
-
-        user=conn.execute(
+        user = conn.execute(
             "SELECT username FROM users WHERE email=? AND password=?",
-            (email,password)
+            (email, password)
         ).fetchone()
-
 
         conn.close()
 
-
         if user:
-
-            session["user"]=user[0]
-
+            session["user"] = user[0]
             return redirect("/dashboard")
-
 
         return "Invalid Login"
 
-
     return render_template("login.html")
-
 
 
 # ================= DASHBOARD =================
@@ -312,9 +282,7 @@ def login():
 def dashboard():
 
     if "user" not in session:
-
         return redirect("/login")
-
 
     return render_template(
         "dashboard.html",
@@ -322,35 +290,26 @@ def dashboard():
     )
 
 
-
 # ================= CAPTION =================
 
-@app.route("/caption", methods=["GET","POST"])
+@app.route("/caption", methods=["GET", "POST"])
 def caption():
 
-    captions=None
+    captions = None
 
+    if request.method == "POST":
 
-    if request.method=="POST":
+        topic = request.form["topic"]
+        platform = request.form["platform"]
+        tone = request.form["tone"]
 
-        topic=request.form["topic"]
-        platform=request.form["platform"]
-        tone=request.form["tone"]
-
-
-        captions=generate_captions(
+        captions = generate_captions(
             topic,
-            
             platform,
             tone
         )
 
-
-        save_history(
-            "Caption",
-            captions
-        )
-
+        save_history("Caption", captions)
 
     return render_template(
         "caption.html",
@@ -358,26 +317,20 @@ def caption():
     )
 
 
-
 # ================= HOOK =================
 
-@app.route("/hook", methods=["GET","POST"])
+@app.route("/hook", methods=["GET", "POST"])
 def hook():
 
-    hooks=None
+    hooks = None
 
+    if request.method == "POST":
 
-    if request.method=="POST":
+        topic = request.form["topic"]
 
-        topic=request.form["topic"]
+        hooks = generate_hooks(topic)
 
-        hooks=generate_hooks(topic)
-
-        save_history(
-            "Hook",
-            hooks
-        )
-
+        save_history("Hook", hooks)
 
     return render_template(
         "hook.html",
@@ -385,26 +338,20 @@ def hook():
     )
 
 
-
 # ================= TITLE =================
 
-@app.route("/title", methods=["GET","POST"])
+@app.route("/title", methods=["GET", "POST"])
 def title():
 
-    titles=None
+    titles = None
 
+    if request.method == "POST":
 
-    if request.method=="POST":
+        topic = request.form["topic"]
 
-        topic=request.form["topic"]
+        titles = generate_titles(topic)
 
-        titles=generate_titles(topic)
-
-        save_history(
-            "Title",
-            titles
-        )
-
+        save_history("Title", titles)
 
     return render_template(
         "title.html",
@@ -412,26 +359,20 @@ def title():
     )
 
 
-
 # ================= HASHTAG =================
 
-@app.route("/hashtag", methods=["GET","POST"])
+@app.route("/hashtag", methods=["GET", "POST"])
 def hashtag():
 
-    hashtags=None
+    hashtags = None
 
+    if request.method == "POST":
 
-    if request.method=="POST":
+        topic = request.form["topic"]
 
-        topic=request.form["topic"]
+        hashtags = generate_hashtags(topic)
 
-        hashtags=generate_hashtags(topic)
-
-        save_history(
-            "Hashtag",
-            hashtags
-        )
-
+        save_history("Hashtag", hashtags)
 
     return render_template(
         "hashtag.html",
@@ -439,32 +380,25 @@ def hashtag():
     )
 
 
-
 # ================= SCRIPT =================
 
-@app.route("/script", methods=["GET","POST"])
+@app.route("/script", methods=["GET", "POST"])
 def script():
 
-    script=None
+    script_content = None
 
+    if request.method == "POST":
 
-    if request.method=="POST":
+        topic = request.form["topic"]
 
-        topic=request.form["topic"]
+        script_content = generate_scripts(topic)
 
-        script=generate_scripts(topic)
-
-        save_history(
-            "Script",
-            script
-        )
-
+        save_history("Script", script_content)
 
     return render_template(
         "script.html",
-        script=script
+        script=script_content
     )
-
 
 
 # ================= HISTORY =================
@@ -473,32 +407,27 @@ def script():
 def history():
 
     if "user" not in session:
-
         return redirect("/login")
 
-
-    conn=connect()
-
+    conn = connect()
 
     data = conn.execute(
-    """
-    SELECT id, tool, content
-    FROM history
-    WHERE username=?
-    ORDER BY id DESC
-    """,
-    (session["user"],)
-).fetchall()
-
+        """
+        SELECT id, tool, content
+        FROM history
+        WHERE username=?
+        ORDER BY id DESC
+        """,
+        (session["user"],)
+    ).fetchall()
 
     conn.close()
 
-
     return render_template(
-    "history.html",
-    history=data
-)
-    
+        "history.html",
+        history=data
+    )
+
 
 # ================= DELETE HISTORY =================
 
@@ -520,19 +449,24 @@ def delete_history(id):
 
     return redirect("/history")
 
+
 # ================= FAVORITES =================
 
 @app.route("/favorites")
 def favorites():
 
     if "user" not in session:
-
         return redirect("/login")
 
     conn = connect()
 
     data = conn.execute(
-        "SELECT id, tool, content FROM favorites WHERE username=? ORDER BY id DESC",
+        """
+        SELECT id, tool, content
+        FROM favorites
+        WHERE username=?
+        ORDER BY id DESC
+        """,
         (session["user"],)
     ).fetchall()
 
@@ -542,6 +476,7 @@ def favorites():
         "favorites.html",
         favorites=data
     )
+
 
 # ================= SAVE FAVORITE =================
 
@@ -557,14 +492,22 @@ def favorite():
     conn = connect()
 
     conn.execute(
-        "INSERT INTO favorites(username, tool, content) VALUES (?, ?, ?)",
-        (session["user"], tool, content)
+        """
+        INSERT INTO favorites(username, tool, content)
+        VALUES (?, ?, ?)
+        """,
+        (
+            session["user"],
+            tool,
+            content
+        )
     )
 
     conn.commit()
     conn.close()
 
-    return redirect(request.referrer)
+    return redirect(request.referrer or "/favorites")
+
 
 # ================= PROFILE =================
 
@@ -600,6 +543,7 @@ def profile():
         total_favorites=total_favorites
     )
 
+
 # ================= AI CHAT =================
 
 @app.route("/chat", methods=["GET", "POST"])
@@ -625,6 +569,8 @@ def chat():
         "chat.html",
         reply=reply
     )
+
+
 # ================= LOGOUT =================
 
 @app.route("/logout")
@@ -634,7 +580,10 @@ def logout():
 
     return redirect("/")
 
+
+# ================= START APP =================
+
 print(app.url_map)
 
-if __name__=="__main__":
+if __name__ == "__main__":
     app.run(debug=True)
