@@ -1,102 +1,61 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}CreatorAI Toolkit{% endblock %}</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
-
-    <!-- Google tag (gtag.js) -->
-
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
 
 <body>
 
-    <!-- ================= LOADING SCREEN ================= -->
-
-    <div id="loading-screen">
-
-        <div class="loading-box">
-
-            <img
-                src="{{ url_for('static', filename='logo.png') }}"
-                class="loader-logo"
-                alt="CreatorAI Logo">
-
-            <h2>CreatorAI Toolkit</h2>
-
-            <div class="loader-ring"></div>
-
-            <p id="loading-text">
-                Generating AI content...
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <!-- ================= SIDEBAR ================= -->
-
     <aside class="sidebar">
 
         <div class="logo">
-
             <img
                 src="{{ url_for('static', filename='logo.png') }}"
-                alt="CreatorAI Logo">
+                alt="CreatorAI Logo"
+            >
 
-            <h2>CreatorAI</h2>
-
-            <p>Toolkit</p>
-
+            <div class="logo-text">
+                <h2>CreatorAI</h2>
+                <p>Toolkit</p>
+            </div>
         </div>
 
+        <nav class="sidebar-nav">
 
-        <a href="/dashboard">🏠 Dashboard</a>
+            <a href="/dashboard">🏠 Dashboard</a>
 
-        <a href="/caption">📝 Caption AI</a>
+            <a href="/caption">📝 Caption AI</a>
 
-        <a href="/hook">🎯 Hook AI</a>
+            <a href="/hook">🎯 Hook AI</a>
 
-        <a href="/title">🔥 Title AI</a>
+            <a href="/title">🔥 Title AI</a>
 
-        <a href="/hashtag">#️⃣ Hashtag AI</a>
+            <a href="/hashtag">#️⃣ Hashtag AI</a>
 
-        <a href="/script">🎬 Script AI</a>
+            <a href="/script">🎬 Script AI</a>
 
-        <a href="/chat">🤖 CreatorAI Assistant</a>
+            <a href="/chat">🤖 CreatorAI Assistant</a>
 
+            <a href="/profile">👤 Profile</a>
 
-        <br>
+            <a href="/favorites">⭐ Favorites</a>
 
+            <a href="/history">💾 History</a>
 
-        <a href="/profile">👤 Profile</a>
+            <a href="/logout">🚪 Logout</a>
 
-        <a href="/favorites">⭐ Favorites</a>
-
-        <a href="/history">💾 History</a>
-
-
-        <br>
-
-
-        <a href="/logout">🚪 Logout</a>
+        </nav>
 
     </aside>
 
 
-    <!-- ================= MAIN CONTENT ================= -->
-
-    <main class="main-content">
+    <main class="main">
 
         <div class="topbar">
 
@@ -105,9 +64,7 @@
             <div class="profile-menu">
 
                 <a href="/profile" class="profile-btn">
-
                     👤 {{ session.get("user", "Profile") }}
-
                 </a>
 
             </div>
@@ -121,86 +78,29 @@
     </main>
 
 
-    <!-- ================= LOADING SCRIPT ================= -->
+    <!-- ================= LOADING SCREEN ================= -->
 
-    <script>
+    <div id="loading-screen">
 
-        function showLoading(message) {
+        <div class="loading-box">
 
-            const loadingScreen =
-                document.getElementById("loading-screen");
+            <img
+                src="{{ url_for('static', filename='logo.png') }}"
+                class="loader-logo"
+                alt="CreatorAI Logo"
+            >
 
-            const loadingText =
-                document.getElementById("loading-text");
+            <h2>CreatorAI Toolkit</h2>
 
-            if (loadingText && message) {
-                loadingText.textContent = message;
-            }
+            <div class="loader-ring"></div>
 
-            if (loadingScreen) {
-                loadingScreen.classList.add("active");
-            }
+            <p id="loading-text">
+                Generating AI content...
+            </p>
 
-            document.body.style.overflow = "hidden";
-        }
+        </div>
 
-
-        function hideLoading() {
-
-            const loadingScreen =
-                document.getElementById("loading-screen");
-
-            if (loadingScreen) {
-                loadingScreen.classList.remove("active");
-            }
-
-            document.body.style.overflow = "";
-        }
-
-
-        /* Prevent loader from remaining visible
-           when browser goes back/forward */
-
-        window.addEventListener("pageshow", function () {
-            hideLoading();
-        });
-
-
-        /* Loading animation dots */
-
-        let dotCount = 0;
-
-        setInterval(function () {
-
-            const text =
-                document.getElementById("loading-text");
-
-            if (!text) {
-                return;
-            }
-
-            if (!document
-                .getElementById("loading-screen")
-                .classList.contains("active")) {
-
-                return;
-            }
-
-            dotCount = (dotCount + 1) % 4;
-
-            const dots = ".".repeat(dotCount);
-
-            const baseText =
-                text.textContent.replace(/\.*$/, "");
-
-            text.textContent =
-                baseText + dots;
-
-        }, 500);
-
-    </script>
+    </div>
 
 </body>
-
 </html>
-```
