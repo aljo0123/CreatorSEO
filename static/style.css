@@ -9,6 +9,7 @@ body {
     display: flex;
     background: #0f172a;
     color: #ffffff;
+    overflow-x: hidden;
 }
 
 
@@ -25,6 +26,7 @@ body {
     overflow-y: auto;
     display: flex;
     flex-direction: column;
+    z-index: 1000;
 }
 
 .logo {
@@ -73,6 +75,7 @@ body {
     margin-left: 260px;
     width: calc(100% - 260px);
     padding: 40px;
+    min-height: 100vh;
 }
 
 h1 {
@@ -92,18 +95,6 @@ h1 {
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     margin-top: 25px;
-}
-
-@media (max-width: 1200px) {
-    .dashboard-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 700px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 
@@ -143,6 +134,12 @@ select {
     background: #334155;
     color: #ffffff;
     font-size: 16px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    box-shadow: 0 0 0 2px #2563eb;
 }
 
 input::placeholder {
@@ -163,6 +160,12 @@ button {
 button:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
 }
 
 hr {
@@ -269,6 +272,7 @@ hr {
     line-height: 1.8;
     color: #f5f5f5;
     font-family: inherit;
+    overflow-wrap: anywhere;
 }
 
 .copy-btn {
@@ -288,9 +292,7 @@ hr {
 }
 
 
-/* ============================================================
-   CREATORAI LOADING SCREEN
-   ============================================================ */
+/* ================= LOADING SCREEN ================= */
 
 #loading-screen {
     position: fixed;
@@ -314,44 +316,25 @@ hr {
     opacity: 1;
 }
 
-
-/* ================= LOADING BOX ================= */
-
 .loading-box {
     width: 360px;
     max-width: 90%;
-
     background: #1e293b;
-
     border: 1px solid rgba(255, 255, 255, 0.08);
-
     border-radius: 22px;
-
     padding: 40px;
-
     text-align: center;
-
     box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
-
     animation: loadingBoxAppear 0.35s ease;
 }
-
-
-/* ================= LOADING LOGO ================= */
 
 .loader-logo {
     width: 80px;
     height: 80px;
-
     object-fit: contain;
-
     margin-bottom: 18px;
-
     animation: pulse 2s infinite;
 }
-
-
-/* ================= LOADING TITLE ================= */
 
 .loading-box h2 {
     color: #ffffff;
@@ -359,35 +342,21 @@ hr {
     font-size: 22px;
 }
 
-
-/* ================= LOADING RING ================= */
-
 .loader-ring {
     width: 70px;
     height: 70px;
-
     border: 6px solid rgba(255, 255, 255, 0.12);
-
     border-top: 6px solid #2563eb;
     border-right: 6px solid #60a5fa;
-
     border-radius: 50%;
-
     margin: auto;
-
     animation: spin 0.9s linear infinite;
 }
 
-
-/* ================= LOADING TEXT ================= */
-
 .loading-box p {
     margin-top: 25px;
-
     color: #cbd5e1;
-
     font-size: 15px;
-
     min-height: 20px;
 }
 
@@ -431,30 +400,272 @@ hr {
 }
 
 
+/* ================= TABLET ================= */
+
+@media (max-width: 1200px) {
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
 /* ================= MOBILE ================= */
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
+
+    body {
+        display: block;
+        overflow-x: hidden;
+    }
 
     .sidebar {
-        width: 210px;
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 68px;
+
+        padding: 8px 10px;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        white-space: nowrap;
+
+        z-index: 1000;
+
+        scrollbar-width: none;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        margin: 0 12px 0 0;
+
+        flex-shrink: 0;
+    }
+
+    .logo img {
+        width: 42px;
+        height: 42px;
+        margin: 0;
+    }
+
+    .logo h2 {
+        font-size: 16px;
+        margin: 0;
+    }
+
+    .logo p {
+        display: none;
+    }
+
+    .sidebar a {
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        padding: 10px 12px;
+
+        margin: 0 3px;
+
+        border-radius: 9px;
+
+        font-size: 13px;
+
+        flex-shrink: 0;
+
+        transform: none;
+    }
+
+    .sidebar a:hover {
+        transform: none;
+    }
+
+    .sidebar br {
+        display: none;
     }
 
     .main,
     .main-content {
-        margin-left: 210px;
-        width: calc(100% - 210px);
-        padding: 25px;
+        margin-left: 0;
+
+        width: 100%;
+
+        min-height: 100vh;
+
+        padding: 92px 16px 30px;
     }
 
-    .loading-box {
-        padding: 30px 20px;
+    .topbar {
+        margin-bottom: 20px;
+    }
+
+    .profile-btn {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: 26px;
+        line-height: 1.2;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    input,
+    select {
+        font-size: 16px;
+        padding: 13px;
+    }
+
+    button {
+        width: 100%;
+        padding: 13px;
     }
 
     .chat-form {
+        display: flex;
         flex-direction: column;
+        gap: 10px;
+    }
+
+    .chat-input {
+        width: 100%;
+        min-height: 110px;
     }
 
     .send-btn {
         width: 100%;
+        padding: 14px;
+    }
+
+    .chat-response {
+        padding: 18px;
+        margin-top: 20px;
+    }
+
+    .ai-message {
+        font-size: 15px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    #loading-screen {
+        padding: 16px;
+    }
+
+    .loading-box {
+        width: calc(100% - 32px);
+        max-width: 360px;
+        padding: 30px 20px;
+    }
+
+    .loader-logo {
+        width: 65px;
+        height: 65px;
+    }
+
+    .loader-ring {
+        width: 58px;
+        height: 58px;
+        border-width: 5px;
+    }
+}
+
+
+/* ================= SMALL PHONES ================= */
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        height: 62px;
+        padding: 7px 8px;
+    }
+
+    .logo {
+        margin-right: 8px;
+    }
+
+    .logo img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .logo h2 {
+        display: none;
+    }
+
+    .sidebar a {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .main,
+    .main-content {
+        padding: 82px 12px 25px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .topbar {
+        margin-bottom: 15px;
+    }
+
+    .profile-btn {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .loading-box {
+        padding: 25px 18px;
+    }
+
+    .loading-box h2 {
+        font-size: 19px;
+    }
+
+    .loading-box p {
+        font-size: 14px;
     }
 }
