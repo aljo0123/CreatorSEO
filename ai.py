@@ -22,7 +22,7 @@ def ask_ai(prompt):
     }
 
     data = {
-        "model": "openrouter/auto",
+        "model": "openrouter/free",
         "messages": [
             {
                 "role": "user",
