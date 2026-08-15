@@ -923,3 +923,36 @@ hr {
         font-size: 14px !important;
     }
 }
+
+/* ================= STRATEGY MODE ================= */
+
+.strategy-hint{
+    margin-top:15px;
+    margin-bottom:15px;
+    padding:14px 18px;
+    background:#172554;
+    border:1px solid #2563eb;
+    border-radius:12px;
+    color:#dbeafe;
+    line-height:1.6;
+    font-size:14px;
+}
+
+.strategy-hint strong{
+    color:#ffffff;
+}
+
+.chat-header h1{
+    margin-bottom:10px;
+}
+
+.chat-header p{
+    color:#cbd5e1;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.chat-page{
+    max-width:1000px;
+    margin:0 auto;
+}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}
-CreatorAI Chat
+CreatorAI Assistant
 {% endblock %}
 
 {% block content %}
@@ -10,8 +10,10 @@ CreatorAI Chat
 
     <div class="chat-header">
         <h1>🤖 CreatorAI Assistant</h1>
+
         <p>
-            Ask anything about content creation, YouTube, Instagram, TikTok, SEO and marketing.
+            Get help with content creation, strategy, YouTube, Instagram,
+            TikTok, SEO and marketing.
         </p>
     </div>
 
@@ -20,16 +22,27 @@ CreatorAI Chat
 
         <form method="POST" onsubmit="showLoading('Thinking...')">
 
+            <label for="message">
+                <strong>What do you want help with?</strong>
+            </label>
+
             <textarea
                 name="message"
+                id="message"
                 class="chat-input"
-                placeholder="💬 Ask CreatorAI anything..."
-                rows="4"
+                placeholder="💬 Example: Create a YouTube strategy for a new technology channel..."
+                rows="5"
                 required
             ></textarea>
 
+            <div class="strategy-hint">
+                🎯 <strong>Strategy Mode:</strong>
+                Tell CreatorAI your goal, audience, platform or content idea
+                and ask for a complete content strategy.
+            </div>
+
             <button type="submit" class="send-btn">
-                ➤ Send
+                ➤ Generate Strategy / Ask AI
             </button>
 
         </form>
@@ -49,8 +62,8 @@ CreatorAI Chat
             {{ reply }}
         </div>
 
-
         <button
+            type="button"
             class="copy-btn"
             onclick="copyText(document.getElementById('reply').innerText)">
             📋 Copy Response
@@ -60,7 +73,6 @@ CreatorAI Chat
 
     {% endif %}
 
-
 </div>
 
 
@@ -68,13 +80,16 @@ CreatorAI Chat
 
 function copyText(text) {
 
-    navigator.clipboard.writeText(text);
-
-    alert("Copied to clipboard!");
+    navigator.clipboard.writeText(text)
+        .then(function() {
+            alert("Copied to clipboard!");
+        })
+        .catch(function() {
+            alert("Unable to copy response.");
+        });
 
 }
 
 </script>
-
 
 {% endblock %}

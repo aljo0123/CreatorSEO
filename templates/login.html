@@ -1,25 +1,332 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Login</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CreatorAI Toolkit</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #1e1b4b,
+                    #312e81
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            border-radius: 24px;
+
+            padding: 40px 35px;
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.35);
+
+            text-align: center;
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+
+            object-fit: contain;
+
+            margin-bottom: 15px;
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: 700;
+
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+
+            font-size: 14px;
+
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            text-align: left;
+
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            color: #e2e8f0;
+        }
+
+        .form-group input {
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border: 1px solid rgba(255, 255, 255, 0.18);
+
+            border-radius: 12px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            outline: none;
+
+            font-size: 15px;
+
+            transition: 0.2s;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-group input:focus {
+            border-color: #818cf8;
+
+            background: rgba(255, 255, 255, 0.12);
+
+            box-shadow:
+                0 0 0 3px rgba(129, 140, 248, 0.15);
+        }
+
+        .login-btn {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #8b5cf6
+                );
+
+            color: white;
+
+            font-size: 16px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(99, 102, 241, 0.35);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-links {
+            margin-top: 25px;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 14px;
+
+            font-size: 14px;
+        }
+
+        .login-links p {
+            color: #cbd5e1;
+        }
+
+        .login-links a {
+            color: #a5b4fc;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+        .login-links a:hover {
+            color: white;
+
+            text-decoration: underline;
+        }
+
+        .return-link {
+            display: inline-block;
+
+            padding-top: 5px;
+        }
+
+        .footer {
+            margin-top: 25px;
+
+            font-size: 12px;
+
+            color: #94a3b8;
+        }
+
+        @media (max-width: 480px) {
+
+            .login-card {
+                padding: 32px 24px;
+            }
+
+            .brand {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
+
 <body>
 
-<h1>Login</h1>
+    <div class="login-container">
 
-<form method="POST">
+        <div class="login-card">
 
-<label>Email</label><br>
-<input type="email" name="email" required><br><br>
+            <img
+                src="{{ url_for('static', filename='logo.png') }}"
+                alt="CreatorAI Logo"
+                class="logo"
+            >
 
-<label>Password</label><br>
-<input type="password" name="password" required><br><br>
 
-<button type="submit">Login</button>
+            <h1 class="brand">
+                CreatorAI Toolkit
+            </h1>
 
-</form>
 
-<p><a href="/register">Create Account</a></p>
+            <p class="subtitle">
+                Create smarter. Create faster.
+            </p>
+
+
+            <form method="POST">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-btn">
+
+                    Login
+
+                </button>
+
+            </form>
+
+
+            <div class="login-links">
+
+                <p>
+                    Don't have an account?
+                    <a href="/register">
+                        Create Account
+                    </a>
+                </p>
+
+
+                <a href="/" class="return-link">
+                    ← Return
+                </a>
+
+            </div>
+
+
+            <p class="footer">
+                © 2026 CreatorAI Toolkit
+            </p>
+
+        </div>
+
+    </div>
 
 </body>
+
 </html>
