@@ -1,95 +1,63 @@
 {% extends "base.html" %}
 
-{% block title %}
-CreatorAI Assistant
-{% endblock %}
+{% block title %}CreateSEO Assistant{% endblock %}
 
 {% block content %}
 
 <div class="chat-page">
 
     <div class="chat-header">
-        <h1>🤖 CreatorAI Assistant</h1>
-
+        <h1>CreateSEO Assistant</h1>
         <p>
-            Get help with content creation, strategy, YouTube, Instagram,
-            TikTok, SEO and marketing.
+            Ask anything about content strategy, YouTube, Instagram,
+            TikTok, SEO, scripting and marketing. Detailed answers can
+            take a minute or two.
         </p>
     </div>
 
-
     <div class="chat-box">
 
-        <form method="POST" onsubmit="showLoading('Thinking...')">
-
-            <label for="message">
-                <strong>What do you want help with?</strong>
-            </label>
-
-            <textarea
-                name="message"
-                id="message"
-                class="chat-input"
-                placeholder="💬 Example: Create a YouTube strategy for a new technology channel..."
-                rows="5"
-                required
-            ></textarea>
-
-            <div class="strategy-hint">
-                🎯 <strong>Strategy Mode:</strong>
-                Tell CreatorAI your goal, audience, platform or content idea
-                and ask for a complete content strategy.
+        {% if reply %}
+        <div class="chat-response">
+            <div class="ai-header">
+                <span class="ai-indicator"></span>
+                CreateSEO Assistant
             </div>
-
-            <button type="submit" class="send-btn">
-                ➤ Generate Strategy / Ask AI
+            <div class="ai-message" id="reply">{{ reply }}</div>
+            <button type="button" class="copy-btn" onclick="copyText(document.getElementById('reply').innerText)">
+                Copy Response
             </button>
+        </div>
+        {% endif %}
 
-        </form>
+        {% if error %}
+        <div class="alert alert-error" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
 
-    </div>
+        <div class="card chat-card">
+            <form method="POST" action="{{ url_for('chat') }}">
+                <label for="message"><strong>What do you want help with?</strong></label>
 
+                <textarea
+                    name="message"
+                    id="message"
+                    class="chat-input"
+                    placeholder="Ask CreateSEO anything... e.g. 'Create a YouTube strategy for a new technology channel'"
+                    rows="5"
+                    required
+                >{{ message or '' }}</textarea>
 
-    {% if reply %}
-
-    <div class="chat-response">
-
-        <div class="ai-header">
-            🤖 CreatorAI
+                <div class="chat-controls">
+                    <span class="input-hint">Press Enter to send. Shift+Enter for a new line.</span>
+                    <button type="submit" class="send-btn">Send Message</button>
+                </div>
+            </form>
         </div>
 
-        <div id="reply" class="ai-message">
-            {{ reply }}
-        </div>
-
-        <button
-            type="button"
-            class="copy-btn"
-            onclick="copyText(document.getElementById('reply').innerText)">
-            📋 Copy Response
-        </button>
-
     </div>
-
-    {% endif %}
 
 </div>
-
-
-<script>
-
-function copyText(text) {
-
-    navigator.clipboard.writeText(text)
-        .then(function() {
-            alert("Copied to clipboard!");
-        })
-        .catch(function() {
-            alert("Unable to copy response.");
-        });
-
-}
-
-</script>
 
 {% endblock %}

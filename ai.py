@@ -20,7 +20,7 @@ def ask_ai(prompt):
         "Authorization": f"Bearer {API_KEY}",
         "Content-Type": "application/json",
         "HTTP-Referer": "http://localhost:5000",
-        "X-Title": "CreatorAI Toolkit"
+        "X-Title": "CreateSEO"
     }
 
     data = {
@@ -40,7 +40,7 @@ def ask_ai(prompt):
             URL,
             headers=headers,
             json=data,
-            timeout=(10, 30)
+            timeout=(15, 240)
         )
 
         response.raise_for_status()
@@ -50,7 +50,13 @@ def ask_ai(prompt):
         if "choices" not in result or not result["choices"]:
             raise RuntimeError("AI returned an empty response.")
 
-        return result["choices"][0]["message"]["content"]
+        message = result["choices"][0].get("message") or {}
+        content = message.get("content")
+
+        if not content:
+            raise RuntimeError("AI returned an empty response.")
+
+        return content
 
     except requests.exceptions.Timeout:
         raise RuntimeError(

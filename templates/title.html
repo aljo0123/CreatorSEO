@@ -1,51 +1,37 @@
 {% extends "base.html" %}
 
-{% block title %}
-Title Generator
-{% endblock %}
+{% block title %}Title Generator — CreatorSEO{% endblock %}
 
 {% block content %}
 
-<h1>🔥 AI Title Generator</h1>
-
-<p class="subtitle">Create clickable titles</p>
-
-
-<div class="card">
-
-<form method="POST" onsubmit="showLoading('Generating titles...')">
-
-<input name="topic" placeholder="Enter topic" required>
-
-<button type="submit">
-Generate Titles
-</button>
-
-</form>
-
+<div class="page-header">
+    <h1>AI Title Generator</h1>
+    <p class="subtitle">Clickable, SEO-friendly video titles.</p>
 </div>
 
+<div class="card tool-form">
+    <form method="POST">
+        <label for="topic">Topic</label>
+        <input type="text" name="topic" id="topic" placeholder="e.g. home workout routines" required>
+        <button type="submit" class="btn btn-primary">Generate Titles</button>
+    </form>
+</div>
+
+{% if error %}
+<div class="alert alert-error" role="alert">{{ error }}</div>
+{% endif %}
 
 {% if titles %}
+<div class="section-head"><h2>Generated Titles</h2></div>
 
-<h2>✨ Generated Titles</h2>
-
-{% for title in titles %}
-
-<div class="card">
-
-<p id="title{{loop.index}}">
-{{ title }}
-</p>
-
-<button onclick="copyText(document.getElementById('title{{loop.index}}').innerText)">
-📋 Copy
-</button>
-
+<div class="result-list">
+    {% for title in titles %}
+    <div class="card result-card">
+        <p class="result-text" id="title{{ loop.index }}">{{ title }}</p>
+        <button type="button" class="btn btn-small" onclick="copyText(document.getElementById('title{{ loop.index }}').innerText)">Copy</button>
+    </div>
+    {% endfor %}
 </div>
-
-{% endfor %}
-
 {% endif %}
 
 {% endblock %}

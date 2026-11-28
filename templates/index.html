@@ -1,136 +1,91 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>CreatorAI Toolkit</title>
+{% extends "base.html" %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #111;
-            color: white;
-            text-align: center;
-            padding: 30px;
-        }
+{% block title %}CreatorSEO — AI Content & SEO Toolkit{% endblock %}
 
-        .container {
-            max-width: 600px;
-            margin: auto;
-            background: #222;
-            padding: 30px;
-            border-radius: 15px;
-        }
+{% block content %}
 
-        input, select, button {
-            width: 90%;
-            padding: 12px;
-            margin: 10px;
-            border-radius: 8px;
-            border: none;
-            font-size: 16px;
-        }
+<div class="landing">
 
-        button {
-            background: #00c853;
-            color: white;
-            cursor: pointer;
-        }
+    <section class="hero">
+        <span class="hero-badge">Built for content creators</span>
+        <h1>Grow your channel with AI that understands creators</h1>
+        <p class="hero-sub">
+            CreatorSEO turns one idea into everything your channel needs —
+            viral hooks, clickable titles, platform-ready captions, researched
+            hashtags, full video scripts and strategic answers from the
+            CreateSEO Assistant.
+        </p>
 
-        button:hover {
-            background: #00a844;
-        }
+        <div class="hero-actions">
+            <a href="/dashboard" class="btn btn-primary">Open Dashboard</a>
+            <a href="/register" class="btn btn-ghost">Create Account</a>
+        </div>
+    </section>
 
-        .card {
-            background: #333;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 10px;
-            text-align: left;
-        }
+    <section class="hero-problem">
+        <div class="card">
+            <h2>The problem</h2>
+            <p>
+                Creators lose hours every week writing captions, brainstorming
+                hooks, researching hashtags and structuring scripts — often with
+                tools scattered across different tabs. CreatorSEO brings the
+                whole workflow into one place, backed by one AI that knows
+                YouTube, Instagram and TikTok.
+            </p>
+        </div>
+    </section>
 
-        h1 {
-            color: #00c853;
-        }
-    </style>
+    <section class="landing-grid">
 
-</head>
+        <div class="card feature-card">
+            <h2>Hook AI</h2>
+            <p>Generates ten distinct scroll-stopping hooks using curiosity, urgency and storytelling angles.</p>
+        </div>
 
-<body>
+        <div class="card feature-card">
+            <h2>Title AI</h2>
+            <p>Produces SEO-aware YouTube titles under 70 characters, tuned for clicks without clickbait.</p>
+        </div>
 
-<div class="container">
+        <div class="card feature-card">
+            <h2>Caption AI</h2>
+            <p>Writes platform-matched captions in the tone you choose — professional, funny or motivational.</p>
+        </div>
 
-    <h1>🚀 CreatorAI Toolkit</h1>
+        <div class="card feature-card">
+            <h2>Hashtag AI</h2>
+            <p>Blends broad, niche and trending hashtags, deduplicated and ready to paste.</p>
+        </div>
 
-    <p>AI Assistant for Content Creators</p>
+        <div class="card feature-card">
+            <h2>Script AI</h2>
+            <p>Builds complete video scripts with a hook, introduction, main content and a strong call to action.</p>
+        </div>
 
+        <div class="card feature-card">
+            <h2>CreateSEO Assistant</h2>
+            <p>A conversational strategist for channel plans, content calendars, growth questions and more.</p>
+        </div>
 
-    <form method="POST">
+    </section>
 
-        <input 
-        type="text" 
-        name="topic" 
-        placeholder="Enter your video topic"
-        required>
-
-
-        <select name="platform">
-
-            <option>YouTube</option>
-            <option>Instagram</option>
-            <option>TikTok</option>
-
-        </select>
-
-
-        <button type="submit">
-            Generate Ideas
-        </button>
-
-    </form>
-
-
-
-    {% if data %}
-
-
-    <div class="card">
-
-        <h2>🔥 Viral Hooks</h2>
-
-        {% for hook in data.hooks %}
-            <p>• {{ hook }}</p>
-        {% endfor %}
-
-    </div>
-
-
-
-    <div class="card">
-
-        <h2>✍️ Captions</h2>
-
-        {% for caption in data.captions %}
-            <p>• {{ caption }}</p>
-        {% endfor %}
-
-    </div>
-
-
-
-    <div class="card">
-
-        <h2>#️⃣ Hashtags</h2>
-
-        {% for tag in data.hashtags %}
-            <p>{{ tag }}</p>
-        {% endfor %}
-
-    </div>
-
-
-    {% endif %}
-
+    <section class="hero-how">
+        <div class="card">
+            <h2>How it works</h2>
+            <ol class="how-steps">
+                <li>Create an account — everything is stored per user in the database.</li>
+                <li>Pick a tool and describe your topic in a sentence.</li>
+                <li>CreatorSEO sends a tuned prompt to the AI and returns formatted results.</li>
+                <li>Copy what works, save favorites, and review everything later in History.</li>
+            </ol>
+            <p class="how-note">
+                Under the hood: a Flask backend, SQLite storage and the OpenRouter
+                API — each tool uses its own carefully structured prompt so output
+                is consistent and ready to use.
+            </p>
+        </div>
+    </section>
 
 </div>
 
-</body>
-</html>
+{% endblock %}

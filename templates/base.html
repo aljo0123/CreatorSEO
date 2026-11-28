@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CreatorSEO — AI content and SEO toolkit for creators. Generate captions, hooks, titles, hashtags, scripts and get strategic answers from the CreateSEO Assistant.">
 
-    <title>{% block title %}CreatorAI Toolkit{% endblock %}</title>
+    <title>{% block title %}CreatorSEO{% endblock %}</title>
 
+    <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
@@ -17,68 +19,52 @@
         <div class="logo">
             <img
                 src="{{ url_for('static', filename='logo.png') }}"
-                alt="CreatorAI Logo"
+                alt="CreatorSEO Logo"
             >
 
             <div class="logo-text">
-                <h2>CreatorAI</h2>
-                <p>Toolkit</p>
+                <h2>CreatorSEO</h2>
+                <p>AI Toolkit</p>
             </div>
         </div>
 
         <nav class="sidebar-nav">
+            <a href="/dashboard" {% if request.path == '/dashboard' %}class="active"{% endif %}>Dashboard</a>
+            <a href="/caption" {% if request.path == '/caption' %}class="active"{% endif %}>Caption AI</a>
+            <a href="/hook" {% if request.path == '/hook' %}class="active"{% endif %}>Hook AI</a>
+            <a href="/title" {% if request.path == '/title' %}class="active"{% endif %}>Title AI</a>
+            <a href="/hashtag" {% if request.path == '/hashtag' %}class="active"{% endif %}>Hashtag AI</a>
+            <a href="/script" {% if request.path == '/script' %}class="active"{% endif %}>Script AI</a>
+            <a href="/chat" {% if request.path == '/chat' %}class="active"{% endif %}>CreateSEO Assistant</a>
 
-            <a href="/dashboard">🏠 Dashboard</a>
+            <div class="nav-divider"></div>
 
-            <a href="/caption">📝 Caption AI</a>
-
-            <a href="/hook">🎯 Hook AI</a>
-
-            <a href="/title">🔥 Title AI</a>
-
-            <a href="/hashtag">#️⃣ Hashtag AI</a>
-
-            <a href="/script">🎬 Script AI</a>
-
-            <a href="/chat">🤖 CreatorAI Assistant</a>
-
-            <a href="/profile">👤 Profile</a>
-
-            <a href="/favorites">⭐ Favorites</a>
-
-            <a href="/history">💾 History</a>
-
-            <a href="/logout">🚪 Logout</a>
-
+            <a href="/history" {% if request.path == '/history' %}class="active"{% endif %}>History</a>
+            <a href="/favorites" {% if request.path == '/favorites' %}class="active"{% endif %}>Favorites</a>
+            <a href="/profile" {% if request.path == '/profile' %}class="active"{% endif %}>Profile</a>
+            <a href="/logout">Logout</a>
         </nav>
+
+        <div class="sidebar-footer">
+            <span>CreatorSEO v1.0</span>
+        </div>
 
     </aside>
 
 
     <main class="main">
 
-        <div class="topbar">
-
-            <div></div>
-
-            <div class="profile-menu">
-
-                <a href="/profile" class="profile-btn">
-                    👤 {{ session.get("user", "Profile") }}
-                </a>
-
-            </div>
-
-        </div>
-
-
         {% block content %}
         {% endblock %}
+
+        <footer class="app-footer">
+            <p>CreatorSEO — AI content and SEO toolkit for creators</p>
+        </footer>
 
     </main>
 
 
-    <!-- ================= LOADING SCREEN ================= -->
+    <!-- ================= LOADING OVERLAY ================= -->
 
     <div id="loading-screen">
 
@@ -87,10 +73,10 @@
             <img
                 src="{{ url_for('static', filename='logo.png') }}"
                 class="loader-logo"
-                alt="CreatorAI Logo"
+                alt="CreatorSEO Logo"
             >
 
-            <h2>CreatorAI Toolkit</h2>
+            <h2>CreatorSEO</h2>
 
             <div class="loader-ring"></div>
 

@@ -1,104 +1,77 @@
 {% extends "base.html" %}
 
-{% block title %}
-Dashboard
-{% endblock %}
+{% block title %}Dashboard — CreatorSEO{% endblock %}
 
 {% block content %}
 
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
-
+<div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
     <div>
-
-        <h1>🏠 Dashboard</h1>
-
+        <h1>Welcome back, {{ username }}</h1>
         <p class="subtitle">
-            Welcome back, <strong>{{ username }}</strong>!
-            Choose an AI tool below.
+            Your AI content studio — generate captions, hooks, titles,
+            hashtags and scripts, or ask the CreateSEO Assistant for strategy.
         </p>
-
     </div>
-
-    <div>
-
-        <a href="/profile">
-            <button type="button">
-                👤 My Profile
-            </button>
-        </a>
-
-    </div>
-
+    <a href="/profile"><button type="button">My Profile</button></a>
 </div>
 
 <div class="dashboard-grid">
 
     <div class="card">
-        <h2>📝 Caption AI</h2>
-        <p>Create engaging captions for social media.</p>
+        <h2>CreateSEO Assistant</h2>
+        <p>Ask anything about YouTube, Instagram, SEO, branding and content creation — get complete, practical answers.</p>
+        <a href="/chat"><button>Open Assistant</button></a>
+    </div>
+
+    <div class="card">
+        <h2>Caption AI</h2>
+        <p>Generate engaging captions tuned to your platform and tone.</p>
         <a href="/caption"><button>Open</button></a>
     </div>
 
     <div class="card">
-        <h2>🎯 Hook AI</h2>
-        <p>Create scroll-stopping hooks.</p>
+        <h2>Hook AI</h2>
+        <p>Create scroll-stopping opening hooks for videos and shorts.</p>
         <a href="/hook"><button>Open</button></a>
     </div>
 
     <div class="card">
-    <h2>🤖 CreatorAI Assistant</h2>
-    <p>Ask AI anything about YouTube, Instagram, SEO, branding and content creation.</p>
-    <a href="/chat">
-        <button>Open</button>
-    </a>
-</div>
-
-    <div class="card">
-        <h2>🔥 Title AI</h2>
-        <p>Generate clickable titles.</p>
+        <h2>Title AI</h2>
+        <p>Generate clickable, SEO-friendly video titles.</p>
         <a href="/title"><button>Open</button></a>
     </div>
 
     <div class="card">
-        <h2>#️⃣ Hashtag AI</h2>
-        <p>Generate trending hashtags.</p>
+        <h2>Hashtag AI</h2>
+        <p>Build a balanced mix of broad, niche and trending hashtags.</p>
         <a href="/hashtag"><button>Open</button></a>
     </div>
 
     <div class="card">
-        <h2>🎬 Script AI</h2>
-        <p>Create complete video scripts.</p>
+        <h2>Script AI</h2>
+        <p>Create complete video scripts with hook, intro, content and CTA.</p>
         <a href="/script"><button>Open</button></a>
     </div>
 
     <div class="card">
-        <h2>💾 History</h2>
-        <p>View all your previous generations.</p>
+        <h2>History</h2>
+        <p>Revisit, copy or delete everything you have generated.</p>
         <a href="/history"><button>Open</button></a>
     </div>
 
     <div class="card">
-        <h2>⭐ Favorites</h2>
-        <p>View your saved AI content.</p>
+        <h2>Favorites</h2>
+        <p>Your saved AI outputs, kept in one place.</p>
         <a href="/favorites"><button>Open</button></a>
     </div>
 
     <div class="card">
-        <h2>👤 Profile</h2>
-        <p>Manage your account and view statistics.</p>
-        <a href="/profile"><button>Open</button></a>
+        <h2>Feedback</h2>
+        <p>Help improve CreatorSEO by sharing your experience.</p>
+        <a href="https://forms.gle/krgQxXiychArFSJE6" target="_blank" rel="noopener">
+            <button type="button">Give Feedback</button>
+        </a>
     </div>
-
-<div class="card">
-    <h3>Feedback</h3>
-    <p>Help us improve CreatorAI Toolkit by sharing your experience.</p>
-
-    <a href="https://forms.gle/krgQxXiychArFSJE6"
-       target="_blank"
-       class="btn btn-primary">
-        📝 Give Feedback
-    </a>
-</div>
 
 </div>
 

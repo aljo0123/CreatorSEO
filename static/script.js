@@ -1,10 +1,22 @@
+function showToast(message) {
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(function () { toast.classList.add("visible"); }, 10);
+    setTimeout(function () {
+        toast.classList.remove("visible");
+        setTimeout(function () { toast.remove(); }, 300);
+    }, 2200);
+}
+
 function copyText(text) {
     navigator.clipboard.writeText(text)
         .then(function () {
-            alert("Copied!");
+            showToast("Copied to clipboard");
         })
         .catch(function () {
-            alert("Could not copy text.");
+            showToast("Could not copy text");
         });
 }
 

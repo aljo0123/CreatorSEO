@@ -1,71 +1,33 @@
 {% extends "base.html" %}
 
-{% block title %}
-Favorites
-{% endblock %}
+{% block title %}Favorites — CreatorSEO{% endblock %}
 
 {% block content %}
 
-<h1>⭐ Favorites</h1>
-
-<p class="subtitle">
-Your saved AI content appears here.
-</p>
-
-{% if favorites %}
-
-    {% for item in favorites %}
-
-    <div class="card">
-
-        <h2>{{ item[1] }}</h2>
-
-        <hr>
-
-        <pre style="white-space:pre-wrap;font-family:inherit;">{{ item[2] }}</pre>
-
-        <br>
-
-        <button onclick="copyText(`{{ item[2] }}`)">
-            📋 Copy
-        </button>
-
-        <a href="/delete_favorite/{{ item[0] }}">
-            <button style="background:#dc2626;">
-                🗑 Delete
-            </button>
-        </a>
-
-    </div>
-
-    <br>
-
-    {% endfor %}
-
-{% else %}
-
-<div class="card">
-
-    <h2>No Favorites Yet ⭐</h2>
-
-    <p>
-        Save your best AI-generated content and it will appear here.
-    </p>
-
+<div class="page-header">
+    <h1>Favorites</h1>
+    <p class="subtitle">Your saved AI outputs, kept in one place.</p>
 </div>
 
+{% if favorites %}
+<div class="result-list">
+    {% for item in favorites %}
+    <div class="card result-card">
+        <span class="result-tag">{{ item[1] }}</span>
+        <div class="result-text" id="fav{{ item[0] }}">{{ item[2] }}</div>
+        <div class="result-actions">
+            <button type="button" class="btn btn-small" onclick="copyText(document.getElementById('fav{{ item[0] }}').innerText)">Copy</button>
+            <a href="/delete_favorite/{{ item[0] }}" class="btn btn-small btn-danger" onclick="return confirm('Remove this favorite?')">Remove</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card empty-state">
+    <h2>No favorites yet</h2>
+    <p>Save your best AI-generated content and it will appear here.</p>
+    <a href="/dashboard" class="btn btn-primary">Open Dashboard</a>
+</div>
 {% endif %}
-
-<script>
-
-function copyText(text){
-
-    navigator.clipboard.writeText(text);
-
-    alert("Copied!");
-
-}
-
-</script>
 
 {% endblock %}

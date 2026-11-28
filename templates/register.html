@@ -1,104 +1,48 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Register - CreatorAI Toolkit</title>
+{% extends "base.html" %}
 
-    <style>
+{% block title %}Create Account — CreatorSEO{% endblock %}
 
-        body{
-            font-family:Arial;
-            background:#0f172a;
-            color:white;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            height:100vh;
-        }
+{% block content %}
 
-        .box{
-            width:350px;
-            background:#1e293b;
-            padding:30px;
-            border-radius:15px;
-            text-align:center;
-        }
+<div class="auth-page">
 
-        input{
+    <div class="auth-card">
 
-            width:100%;
-            padding:12px;
-            margin:10px 0;
-            border:none;
-            border-radius:8px;
-        }
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="CreatorSEO Logo" class="auth-logo">
 
-        button{
+        <h1 class="auth-brand">CreatorSEO</h1>
+        <p class="auth-sub">Create an account to start generating.</p>
 
-            width:100%;
-            padding:12px;
-            background:#2563eb;
-            color:white;
-            border:none;
-            border-radius:8px;
-            cursor:pointer;
-            font-size:16px;
+        <form method="POST">
 
-        }
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" required>
+            </div>
 
-        a{
-            color:#60a5fa;
-            text-decoration:none;
-        }
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
 
-    </style>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
 
-</head>
+            <button type="submit" class="auth-btn">Create Account</button>
 
-<body>
+        </form>
 
-<div class="box">
+        <div class="auth-links">
+            <p>Already have an account? <a href="/login">Login</a></p>
+            <a href="/" class="auth-return">Return</a>
+        </div>
 
-<h1>Create Account</h1>
+        <p class="auth-footer">© 2026 CreatorSEO</p>
 
-<form method="POST">
-
-<input
-type="text"
-name="username"
-placeholder="Username"
-required>
-
-<input
-type="email"
-name="email"
-placeholder="Email"
-required>
-
-<input
-type="password"
-name="password"
-placeholder="Password"
-required>
-
-<button type="submit">
-
-Register
-
-</button>
-
-</form>
-
-<br>
-
-Already have an account?
-
-<a href="/login">
-
-Login
-
-</a>
+    </div>
 
 </div>
 
-</body>
-</html>
+{% endblock %}

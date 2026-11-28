@@ -1,50 +1,37 @@
 {% extends "base.html" %}
 
-{% block title %}
-Hook Generator
-{% endblock %}
+{% block title %}Hook Generator — CreatorSEO{% endblock %}
 
 {% block content %}
 
-<h1>🎯 AI Hook Generator</h1>
-
-<p class="subtitle">Create powerful hooks for videos</p>
-
-<div class="card">
-
-<form method="POST" onsubmit="showLoading('Creating hooks...')">
-
-<input name="topic" placeholder="Enter topic" required>
-
-<button type="submit">
-Generate Hooks
-</button>
-
-</form>
-
+<div class="page-header">
+    <h1>AI Hook Generator</h1>
+    <p class="subtitle">Scroll-stopping opening lines for videos and shorts.</p>
 </div>
 
+<div class="card tool-form">
+    <form method="POST">
+        <label for="topic">Topic</label>
+        <input type="text" name="topic" id="topic" placeholder="e.g. beginner photography tips" required>
+        <button type="submit" class="btn btn-primary">Generate Hooks</button>
+    </form>
+</div>
+
+{% if error %}
+<div class="alert alert-error" role="alert">{{ error }}</div>
+{% endif %}
 
 {% if hooks %}
+<div class="section-head"><h2>Generated Hooks</h2></div>
 
-<h2>✨ Generated Hooks</h2>
-
-{% for hook in hooks %}
-
-<div class="card">
-
-<p id="hook{{loop.index}}">
-{{ hook }}
-</p>
-
-<button onclick="copyText(document.getElementById('hook{{loop.index}}').innerText)">
-📋 Copy
-</button>
-
+<div class="result-list">
+    {% for hook in hooks %}
+    <div class="card result-card">
+        <p class="result-text" id="hook{{ loop.index }}">{{ hook }}</p>
+        <button type="button" class="btn btn-small" onclick="copyText(document.getElementById('hook{{ loop.index }}').innerText)">Copy</button>
+    </div>
+    {% endfor %}
 </div>
-
-{% endfor %}
-
 {% endif %}
 
 {% endblock %}
