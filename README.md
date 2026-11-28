@@ -47,41 +47,39 @@ The application follows a simple server-rendered MVC-style structure:
 
 ```mermaid
 flowchart TD
-    subgraph Browser["Browser (user)"]
-        UI["HTML templates<br/>(base.html + page templates)"]
-        JS["static/script.js<br/>loading overlay, copy, toasts"]
-        CSS["static/style.css"]
-    end
-
     subgraph Flask["Flask application (app.py)"]
-        Routes["Route handlers<br/>/, /register, /login, /dashboard,<br/>/caption, /hook, /title, /hashtag,<br/>/script, /chat, /history, /favorites,<br/>/profile, /logout"]
+        Routes["Route handlers<br/>/, /register, /login, /dashboard,<br/>/caption, /hook, /title, /hashtag,<br/>/script, /chat, /history, /delete_history/{id},<br/>/favorites, /favorite, /profile, /logout"]
         Gen["AI generation functions<br/>generate_captions / generate_hooks /<br/>generate_titles / generate_hashtags /<br/>generate_scripts / chat_with_ai"]
-        Save["save_history / save_favorite"]
+        Templates["Jinja2 templates<br/>templates/*.html"]
+        AIClient["ai.py<br/>ask_ai()"]
         Session["Flask session<br/>(login state)"]
     end
 
-    subgraph AI["External service"]
-        OR["OpenRouter API<br/>chat/completions endpoint"]
-    end
-
-    subgraph DB["SQLite database (database.py, users.db)"]
+    subgraph Data["Database access"]
+        DBModule["database.py<br/>connect() / create_tables()"]
         T1[("users")]
         T2[("history")]
         T3[("favorites")]
     end
 
-    UI -- "form POST" --> Routes
-    JS --> UI
-    CSS --> UI
+    Browser["Browser (user)<br/>rendered HTML"]
+    Assets["Static files<br/>static/script.js + style.css"]
+    OR["OpenRouter API<br/>chat/completions endpoint"]
+
+    Browser -- "form POST / page request" --> Routes
+    Routes -- "render_template()" --> Templates
+    Templates -- "rendered HTML" --> Browser
+    Assets -. "served to browser" .-> Browser
     Routes -- "needs AI content" --> Gen
     Routes -- "session check" --> Session
-    Gen -- "prompt (ai.py: ask_ai)" --> OR
-    OR -- "generated text" --> Gen
-    Routes -- "store result" --> Save
-    Save --> T2
-    Save --> T3
-    Routes -- "Jinja2 render" --> UI
-    Routes --> T1
+    Gen -- "prompt" --> AIClient
+    AIClient -- "HTTPS request" --> OR
+    OR -- "generated text" --> AIClient
+    AIClient --> Gen
+    Routes -- "SQL via connect()" --> DBModule
+    DBModule --> T1
+    DBModule --> T2
+    DBModule --> T3
 ```
 
 **Component roles:**
