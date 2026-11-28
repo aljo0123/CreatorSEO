@@ -111,3 +111,41 @@ document.addEventListener("click", function (event) {
 
     showLoading("Loading...");
 });
+
+
+const chatForm = document.querySelector(".chat-card form");
+
+if (chatForm) {
+    const chatInput = chatForm.querySelector("#message");
+    const chatSubmitButton = chatForm.querySelector("button[type='submit']");
+    let chatSubmitting = false;
+
+    chatForm.addEventListener("submit", function (event) {
+        if (chatSubmitting || !chatInput.value.trim()) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+        }
+
+        chatSubmitting = true;
+    });
+
+    chatInput.addEventListener("keydown", function (event) {
+        if (
+            event.key !== "Enter" ||
+            event.shiftKey ||
+            event.isComposing ||
+            event.keyCode === 229
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+
+        if (chatSubmitting || !chatInput.value.trim()) {
+            return;
+        }
+
+        chatForm.requestSubmit(chatSubmitButton);
+    });
+}

@@ -27,7 +27,23 @@
             <button type="button" class="copy-btn" onclick="copyText(document.getElementById('reply').innerText)">
                 Copy Response
             </button>
+            {% if history_id %}
+            <form method="POST" action="{{ url_for('favorite') }}">
+                <input type="hidden" name="history_id" value="{{ history_id }}">
+                <button type="submit" class="copy-btn favorite-btn">
+                    <span aria-hidden="true">&#9829;</span> Add to Favorites
+                </button>
+            </form>
+            {% endif %}
         </div>
+        {% endif %}
+
+        {% if favorite_status == 'saved' %}
+        <div class="alert alert-success" role="status">Added to Favorites.</div>
+        {% elif favorite_status == 'exists' %}
+        <div class="alert alert-success" role="status">This response is already in Favorites.</div>
+        {% elif favorite_status == 'unavailable' %}
+        <div class="alert alert-error" role="alert">This response could not be found in your History.</div>
         {% endif %}
 
         {% if error %}

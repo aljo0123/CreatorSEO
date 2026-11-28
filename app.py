@@ -1,6 +1,6 @@
 from ai import ask_ai
 from database import connect
-from flask import Flask, render_template, request, redirect, session
+from flask import Flask, render_template, request, redirect, session, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 
 import os
@@ -208,11 +208,14 @@ User:
 
 def save_history(tool, content):
 
-    if "user" in session:
+    if "user" in session and content:
+
+        if isinstance(content, str) and not content.strip():
+            return
 
         conn = connect()
 
-        conn.execute(
+        cursor = conn.execute(
             "INSERT INTO history(username,tool,content) VALUES(?,?,?)",
             (
                 session["user"],
@@ -223,26 +226,39 @@ def save_history(tool, content):
 
         conn.commit()
         conn.close()
+        return cursor.lastrowid
+
+    return None
 
 # ================= FAVORITES SAVE =================
 
 def save_favorite(tool, content):
 
-    if "user" in session:
+    if "user" not in session or not tool or not content:
+        return "invalid"
 
-        conn = connect()
+    content = str(content)
+    if not content.strip():
+        return "invalid"
 
-        conn.execute(
-            "INSERT INTO favorites(username,tool,content) VALUES(?,?,?)",
-            (
-                session["user"],
-                tool,
-                str(content)
-            )
-        )
+    conn = connect()
+    existing = conn.execute(
+        "SELECT id FROM favorites WHERE username=? AND tool=? AND content=? LIMIT 1",
+        (session["user"], tool, content)
+    ).fetchone()
 
-        conn.commit()
+    if existing:
         conn.close()
+        return "exists"
+
+    conn.execute(
+        "INSERT INTO favorites(username,tool,content) VALUES(?,?,?)",
+        (session["user"], tool, content)
+    )
+
+    conn.commit()
+    conn.close()
+    return "saved"
 
 # ================= HOME =================
 
@@ -604,20 +620,47 @@ def favorite():
     if "user" not in session:
         return redirect("/login")
 
-    tool = request.form["tool"]
-    content = request.form["content"]
+    history_id = request.form.get("history_id", type=int)
+    if history_id is not None:
+        conn = connect()
+        history_row = conn.execute(
+            "SELECT content FROM history WHERE id=? AND username=? AND tool='AI Chat'",
+            (history_id, session["user"])
+        ).fetchone()
+        conn.close()
+
+        if not history_row:
+            return redirect(url_for("chat", favorite_status="unavailable"))
+
+        status = save_favorite("AI Chat", history_row[0])
+        return redirect(url_for(
+            "chat",
+            history_id=history_id,
+            favorite_status=status
+        ))
+
+    tool = request.form.get("tool", "")
+    content = request.form.get("content", "")
+    save_favorite(tool, content)
+
+    return redirect(request.referrer or url_for("favorites"))
+
+
+@app.route("/delete_favorite/<int:id>")
+def remove_favorite(id):
+
+    if "user" not in session:
+        return redirect("/login")
 
     conn = connect()
-
     conn.execute(
-        "INSERT INTO favorites(username, tool, content) VALUES (?, ?, ?)",
-        (session["user"], tool, content)
+        "DELETE FROM favorites WHERE id=? AND username=?",
+        (id, session["user"])
     )
-
     conn.commit()
     conn.close()
 
-    return redirect(request.referrer)
+    return redirect(url_for("favorites"))
 
 # ================= PROFILE =================
 
@@ -662,21 +705,45 @@ def chat():
         return redirect("/login")
 
     reply = None
+    message = ""
+    error = None
+    history_id = request.args.get("history_id", type=int)
+    favorite_status = request.args.get("favorite_status")
+    if favorite_status not in ("saved", "exists", "invalid", "unavailable"):
+        favorite_status = None
 
     if request.method == "POST":
 
-        message = request.form["message"]
+        message = request.form.get("message", "").strip()
 
-        reply = chat_with_ai(message)
+        if not message:
+            error = "Please enter a message before sending."
+        else:
+            reply = chat_with_ai(message)
 
-        save_history(
-            "AI Chat",
-            reply
-        )
+            history_id = save_history(
+                "AI Chat",
+                reply
+            )
+    elif history_id is not None:
+        conn = connect()
+        history_row = conn.execute(
+            "SELECT content FROM history WHERE id=? AND username=? AND tool='AI Chat'",
+            (history_id, session["user"])
+        ).fetchone()
+        conn.close()
+        if history_row:
+            reply = history_row[0]
+        else:
+            history_id = None
 
     return render_template(
         "chat.html",
-        reply=reply
+        reply=reply,
+        message=message,
+        error=error,
+        history_id=history_id,
+        favorite_status=favorite_status
     )
 # ================= LOGOUT =================
 
