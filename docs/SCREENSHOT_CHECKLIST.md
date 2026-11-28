@@ -41,7 +41,7 @@ This export is the last remaining item on the checklist; everything else above i
 
 ## Superseded files
 
-- `chat.png` — old screenshot from the previous "CreatorAI Toolkit" branding. Superseded by `assistant.png` (the checklist now uses that filename). It can be deleted before publishing, or kept; nothing references it.
+- `chat.png` — old screenshot from the previous branding. Superseded by `assistant.png` (the checklist now uses that filename). It can be deleted before publishing, or kept; nothing references it.
 
 ## Quality checks (verified at capture time)
 

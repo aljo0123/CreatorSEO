@@ -3,7 +3,7 @@
 **Project:** CreatorSEO — an AI content and SEO toolkit for creators
 **Developer:** Joyson Dsouza
 **Stack:** Python, Flask, SQLite, OpenRouter API, HTML/CSS/JavaScript
-**Live deployment:** https://creatorseo-toolkit.onrender.com
+**Live deployment:** https://creatorai-toolkit.onrender.com
 
 ---
 

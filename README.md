@@ -2,7 +2,7 @@
 
 CreatorSEO is a web-based AI content and SEO toolkit for creators, built with Python, Flask and the OpenRouter API. It generates captions, hooks, video titles, hashtags and full video scripts from a single topic, and includes a conversational assistant ("CreateSEO Assistant") for content strategy questions. Every generated result is saved to a per-user history, and any result can be saved to a favorites list.
 
-**Live demo:** creatorai-toolkit.onrender.com
+**Live demo:** https://creatorai-toolkit.onrender.com
 
 ---
 
@@ -121,7 +121,7 @@ users     (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL,
 ## Installation
 
 ```bash
-git clone https://github.com/aljo0123/CreatorAI-Toolkit.git
+git clone https://github.com/aljo0123/CreatorSEO.git
 cd CreatorSEO
 pip install -r requirements.txt
 ```
